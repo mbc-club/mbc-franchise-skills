@@ -1,0 +1,64 @@
+@import url("fonts.css");
+@import url("tokens.css");
+
+/* mbc business club — creative kit. All sizes are for a 1080px-wide canvas. */
+body { margin: 0; font-family: var(--font-display); background: var(--surface); color: var(--ink); }
+.mbc-up { text-transform: uppercase; }
+.mbc-accent { color: var(--accent); }
+
+/* Event-type label with the red diagonal marker: «БІЗНЕС-ЗУСТРІЧ» */
+.mbc-kicker { display: inline-flex; align-items: center; gap: var(--space-3); font-weight: 700; font-size: 34px; letter-spacing: .02em; text-transform: uppercase; color: var(--ink); }
+.mbc-kicker::before { content: ""; width: 92px; height: 40px; background: var(--red); transform: skewX(calc(var(--ribbon-skew) * 2.8)); }
+
+/* Two-line speaker name: first name ink, surname accent */
+.mbc-speaker-name { margin: 0; font-weight: 900; font-size: 112px; line-height: .95; text-transform: uppercase; color: var(--ink); }
+.mbc-speaker-name .last { display: block; color: var(--accent); }
+
+/* Skewed red ribbon: «СПІКЕРКА ФОРУМУ», «14 ЛИСТОПАДА · МІЛАН» */
+.mbc-ribbon { display: inline-block; background: var(--red); color: var(--on-red); padding: var(--space-2) var(--space-6); transform: skewX(var(--ribbon-skew)); font-weight: 800; text-transform: uppercase; }
+.mbc-ribbon > span { display: inline-block; transform: skewX(calc(var(--ribbon-skew) * -1)); }
+.mbc-ribbon--lg { font-size: 64px; } .mbc-ribbon--md { font-size: 44px; } .mbc-ribbon--sm { font-size: 30px; padding: 10px var(--space-4); }
+
+/* Glass info bar: ДАТА | ЧАС | МІСТО */
+.mbc-infobar { display: flex; align-items: center; background: var(--panel-glass); border: 2px solid var(--line); border-radius: var(--radius-panel); box-shadow: var(--panel); padding: var(--space-4) var(--space-6); }
+.mbc-infobar__cell { flex: 1; display: flex; align-items: center; gap: var(--space-3); }
+.mbc-infobar__cell + .mbc-infobar__cell { border-left: 5px solid var(--red); padding-left: var(--space-6); }
+.mbc-infobar__icon { width: 64px; height: 64px; flex: none; }
+.mbc-infobar__k { font-size: 22px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-muted); }
+.mbc-infobar__v { font-size: 40px; font-weight: 800; line-height: 1.05; text-transform: uppercase; color: var(--ink); }
+.mbc-infobar__y { font-size: 24px; font-weight: 600; color: var(--ink-muted); }
+
+/* Topic panel: «ТЕМА:» */
+.mbc-topic { background: var(--panel-glass); border: 3px solid var(--red); border-radius: var(--radius-panel); box-shadow: var(--glow-red); padding: var(--space-4) var(--space-6); max-width: 620px; }
+.mbc-topic__k { font-size: 34px; font-weight: 800; color: var(--red); text-transform: uppercase; }
+.mbc-topic__v { margin-top: var(--space-1); font-size: 44px; font-weight: 900; line-height: 1.08; color: var(--ink); }
+.mbc-topic__sub { margin-top: var(--space-2); font-size: 30px; font-weight: 500; line-height: 1.2; color: var(--ink); }
+
+/* Name plate under a group photo */
+.mbc-plate { display: inline-flex; flex-direction: column; align-items: center; gap: var(--space-2); width: 300px; }
+.mbc-plate__name { background: var(--red); color: var(--on-red); font-size: 30px; font-weight: 800; line-height: 1.05; text-align: center; padding: var(--space-2) 52px var(--space-2) var(--space-3); border-radius: 4px; position: relative; align-self: stretch; }
+.mbc-plate__name::after { content: "//"; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-weight: 900; color: var(--on-red); opacity: .9; }
+.mbc-plate__role { font-size: 26px; font-weight: 700; line-height: 1.1; text-align: center; color: var(--ink); }
+
+/* Name under a speaker (no plate): first name ink, surname accent, separated by red rules */
+.mbc-namepair { text-align: center; text-transform: uppercase; font-weight: 900; font-size: 48px; line-height: 1; }
+.mbc-namepair .last { display: block; color: var(--accent); }
+
+/* Speaker tile for grids of 8–12 */
+.mbc-tile { width: 228px; }
+.mbc-tile__photo { height: 172px; border-radius: var(--radius-sm) var(--radius-sm) 0 0; background: linear-gradient(var(--diag), var(--surface-raised) 0 48%, var(--red-deep) 48% 58%, var(--red) 58% 64%, var(--surface-raised) 64%); overflow: hidden; }
+.mbc-tile__photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.mbc-tile__name { border-left: 5px solid var(--red); margin-top: var(--space-1); padding-left: var(--space-1); font-size: 22px; line-height: 1.15; font-weight: 800; color: var(--ink); }
+.mbc-tile__name .first { display: block; font-weight: 700; color: var(--ink-muted); }
+
+/* Red date pill and CTA */
+.mbc-pill { display: inline-block; background: var(--red); color: var(--on-red); border-radius: var(--radius-pill); padding: var(--space-2) var(--space-8); font-size: 56px; font-weight: 900; text-transform: uppercase; box-shadow: var(--glow-red); }
+.mbc-pill--outline { background: transparent; border: 4px solid var(--red); color: var(--ink); box-shadow: none; font-size: 44px; font-weight: 800; }
+.mbc-pill--outline b { color: var(--red); padding: 0 var(--space-3); }
+
+/* Big numbers row: 300 УЧАСНИКІВ | 12 СПІКЕРІВ */
+.mbc-stats { display: flex; gap: var(--space-4); align-items: stretch; }
+.mbc-stat { text-transform: uppercase; }
+.mbc-stat b { display: block; font-size: 96px; line-height: .9; font-weight: 900; color: var(--accent); }
+.mbc-stat span { font-size: 30px; font-weight: 800; color: var(--ink); }
+.mbc-stats .sep { width: 4px; background: var(--ink); opacity: .9; }
