@@ -5,18 +5,23 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 BRAND = (ROOT / "designer/brand").as_uri()
 LOGO = (ROOT / "designer/assets/logos/mbc-horizontal-color.png").as_uri()
 CSS = """
-@page { size: A4; margin: 18mm 18mm 20mm; }
-body { font-family: Montserrat, Arial, sans-serif; font-weight: 500; font-size: 10.5pt; line-height: 1.55; color: #111; }
-.logo { height: 34px; margin-bottom: 10mm; }
-h1 { font-weight: 900; font-size: 22pt; line-height: 1.15; margin: 0 0 6mm; }
-h2 { font-weight: 800; font-size: 13pt; margin: 8mm 0 3mm; padding-left: 10px; border-left: 4px solid #F80026; }
-h2, h2 + p { break-after: avoid; } p.example { break-inside: avoid; }
-strong { font-weight: 700; }
-code { font-family: Montserrat, Arial, sans-serif; font-weight: 700; background: #f3f3f3; padding: 1px 5px; border-radius: 4px; }
-ul, ol { padding-left: 18px; } li { margin: 1.5mm 0; }
-p.example { background: #fff1f3; border-radius: 8px; padding: 4mm 5mm; }
+@page { size: A4; margin: 16mm 17mm 18mm; }
+body { font-family: Montserrat, "Noto Color Emoji", Arial, sans-serif; font-weight: 500; font-size: 12pt; line-height: 1.6; color: #111; }
+.logo { height: 34px; margin-bottom: 8mm; }
+h1 { font-weight: 900; font-size: 24pt; line-height: 1.2; margin: 0 0 4mm; }
+.lead { font-size: 12.5pt; color: #444; }
+h2 { font-weight: 800; font-size: 16pt; margin: 9mm 0 3mm; padding-bottom: 2mm; border-bottom: 3px solid #F80026; }
+h2, h2 + p { break-after: avoid; }
+strong, b { font-weight: 800; }
+ul, ol { padding-left: 22px; } li { margin: 2mm 0; }
+.warn, .tip, .help, .sample { border-radius: 10px; padding: 4mm 5mm; margin: 4mm 0; break-inside: avoid; }
+.warn { background: #fff1f3; border-left: 5px solid #F80026; }
+.tip { background: #f4f6f8; border-left: 5px solid #9aa4ae; }
+.help { background: #111; color: #fff; font-size: 13pt; margin-top: 8mm; }
+.sample { background: #fffbe6; border: 2px dashed #e0b400; font-weight: 600; }
+.shot { display: block; width: 62mm; margin: 4mm auto; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
 """
-FILES = {"INSTALL.md": "mbc-franchise-instrukciya-ua.pdf", "INSTALL.ru.md": "mbc-franchise-instrukciya-ru.pdf"}
+FILES = {"INSTALL.md": "mbc-franchise-yak-vstanovyty.pdf", "INSTALL.ru.md": "mbc-franchise-kak-ustanovit.pdf"}
 
 out = ROOT / "dist"; out.mkdir(exist_ok=True)
 JS = """const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();
@@ -24,9 +29,8 @@ for(const [h,o] of JSON.parse(process.argv[1])){await p.goto(h,{waitUntil:'netwo
 await p.pdf({path:o,format:'A4',printBackground:true});console.log(o)}await b.close()})()"""
 jobs = []
 for src, dst in FILES.items():
-    body = markdown.markdown((ROOT / src).read_text(encoding="utf-8"))
-    body = body.replace("<p>Анонс:", '<p class="example">Анонс:')
-    html = f'<html><head><meta charset="utf-8"><base href="{BRAND}/"><link rel="stylesheet" href="fonts.css"><style>{CSS}</style></head><body><img class="logo" src="{LOGO}">{body}</body></html>'
+    body = markdown.markdown((ROOT / src).read_text(encoding="utf-8"), extensions=["md_in_html"])
+    html = f'<html><head><meta charset="utf-8"><link rel="stylesheet" href="{BRAND}/fonts.css"><base href="{ROOT.as_uri()}/"><style>{CSS}</style></head><body><img class="logo" src="{LOGO}">{body}</body></html>'
     tmp = out / (dst + ".html"); tmp.write_text(html, encoding="utf-8")
     jobs.append([tmp.as_uri(), str(out / dst)])
 import json, os
